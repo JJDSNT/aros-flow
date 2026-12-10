@@ -1,0 +1,3 @@
+# Flow Studio
+
+Proposed native visual editor in studio/ within this repository initially. It consumes public Flow contracts, never private scheduler state. Node palette from provider schemas; typed connection validation; graph editing, save/load, execution, progress, errors and artifact inspection. Separate layout metadata from executable graph. Evaluate Zune/MUI and native alternatives after core evidence. Support remote ComfyUI node catalogs and hybrid subgraphs only after adapter qualification. Headless execution remains possible. Consider separate repository only when independent release needs justify it.
