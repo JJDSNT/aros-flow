@@ -15,3 +15,7 @@
 | F10 | Portability and interoperability expansion | Measured m68k/i386/ARM profiles, import/export and additional adapters |
 
 Sequence is proposed; research can run in parallel. No implementation authorized by this document. F1 is deliberately AI-free. F0 must resolve exact resource bounds and acceptance fixtures before coding. No stable ABI before evidence. Preserve all deferred scope.
+
+## Express delivery
+
+The [joint Flow Express roadmap](express-roadmap.md) selects bounded slices of F0–F5 and F9 with NodeGraph NG0–NG9 as applicable, delivering Flow Studio without requiring F6–F8 or the full F9/F10 scope. Its FE gates reuse existing evidence; all original milestones and deferred scope remain. Implementation remains subject to owner start approval.
