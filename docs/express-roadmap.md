@@ -1,0 +1,42 @@
+# Flow Express — joint delivery roadmap
+
+Status: owner-approved planning direction (2026-12-17); implementation not started. This is the authoritative Express plan for [aros-flow](https://github.com/JJDSNT/aros-flow) and [aros-nodegraph](https://github.com/JJDSNT/aros-nodegraph), coordinated with Sapience. It selects vertical slices from the existing [Flow roadmap](roadmap.md) and [NodeGraph roadmap](https://github.com/JJDSNT/aros-nodegraph/blob/main/docs/roadmap.md), not additional independent delivery cycles. Keep all F0–F10 and NG0–NG10 commitments/deferred research visible. Implementation starts only after the owner accepts the FE0 contract/qualification proposal and the relevant priority.
+
+## Product and boundaries
+
+Deliver a native, usable **Flow Studio** on hosted AROS x86_64: create a small typed graph visually, configure nodes, validate connections, save and reload it, execute, inspect progress/results/errors, and cancel a run. The same executable graph runs headlessly through a CLI. The reference product is not a general-purpose ComfyUI clone, a new agent runtime, or a dependency of KITTY Express.
+
+- **aros-flow:** owns graph semantics, validation, immutable execution plan, run lifecycle, provider registration/adaptation, CLI, graph format and Flow Studio (initially in `studio/`).
+- **aros-nodegraph:** owns independently usable native graph-view/editor infrastructure, proposed as an external Zune/MUI MCC subject to FE0 feasibility. Graph execution, semantic validation, provider availability and persistence belong to the application/runtime, not the class.
+- **aros-inference:** independent optional provider for Flow, using only a qualified public contract. No duplicated engines, session lifecycle or model management; direct configured `MODELS:` remains valid where supported. A bounded local inference example is the Express integration goal; the runtime and Studio must still work without Inference.
+- **aros-sapience:** cross-component coordination and distribution evidence; not a new runtime or duplicate implementation roadmap. Agents/MCP/ARexx remain optional provider candidates. No dependency on Flow for KITTY, Voice, Agents or Inference Express. Do not reopen their accepted gates or require their unrelated features.
+
+## Gates
+
+| Gate | Scope / existing milestone mapping | Acceptance |
+|---|---|---|
+| FE0 — Contracts and feasibility | Flow F0 + NodeGraph NG0. Inspect actual pinned sources, SDK pair, native Zune/MUI drawing/input feasibility, serialization alternatives, lifecycle and provider interfaces. Decide minimum graph format and typed values, graph/run/provider boundaries, resource budgets (nodes, edges, bytes, fan-out, tasks, queues), cancellation/quiescence and explicit effects. | Review one proposed contract and fixture matrix; demonstrate a native rendering/input POC; identify the actual Inference API/evidence and blockers. Do not freeze ABI or start production coding before owner acceptance. |
+| FE1 — Native headless core | Flow F1/F2. Host-testable deterministic typed finite DAG, validation and immutable plan, basic synchronous providers, native disk-loadable flow.library and independent CLI. | Arithmetic/string/byte fixtures, diamond fan-out/fan-in, invalid graph rejection, allocation failure cleanup, deterministic order, host sanitizers; native open/close/expunge and CLI execution on matching SDK/image, recorded size and memory. No AI dependency. |
+| FE2 — Bounded execution | Selected Flow F3/F4. Deferred providers, bounded scheduling/admission and simple explicit conditional branch/merge; no general loops, events or arbitrary subgraphs. | Independent progress, queue saturation, exact terminal outcomes, cancellation with late completion and loans retained to quiescence, safe shutdown, failure propagation and skipped branches. No provider callbacks under scheduler locks. |
+| FE3 — Reference providers | Selected Flow F5. Core nodes for constants, bounded transformations and explicit file input/output; one optional real local Inference provider on a verified native API. | Headless deterministic file-processing workflow and bounded text-generation workflow with actual model, inspectable output and clean cancellation/teardown. Compare inference behavior with its existing standalone baseline; fail clearly when provider/model absent. Constrain file side effects to explicitly selected paths; distinguish errors and never silently overwrite existing data. Inference integration waits only for the needed contract, not unrelated gates. |
+| FE4 — Native graph editor component | Selected NodeGraph NG1–NG5 + minimal NG8 packaging. Generic graph IDs, nodes/ports/edges, labels, rendering, drag/select, connection proposals, removal, basic pan/zoom or fit if needed for the reference graph. | Native loadable component and independent demo; connection rejection/rollback, incident-edge cleanup, coordinate/hit-test correctness, cancellation of drag on hide/focus loss, redraw bounds and no leaked resources; input/events on GUI task. Stable public integration surface sufficient for FE5, not a frozen full ABI. |
+| FE5 — Flow Studio (Express product gate) | Selected Flow F9 + NodeGraph NG9. Native app consumes public Flow and NodeGraph contracts; palette from available provider schemas, node configuration, typed connection validation, graph/layout save/load, run/stop and result/error inspection. | From a clean matching guest, visually build and run both FE3 graphs, save/reload and reproduce headless result, display branch/node status and errors, cancel a bounded deferred run without hanging the UI, reopen a saved workflow and report absent providers/models. Qualify native package and repeatable demonstration; independent CLI and component remain usable. |
+
+FE0 is the shared design gate; FE1 → FE2 → FE3 establishes execution and providers. FE4 may advance independently after FE0 contract approval; FE5 depends on FE3/FE4. Gate numbers are not a commitment to specific PRs. Evidence from mapped F/NG milestones is shared once, not repeated under new IDs.
+
+## Reference workflows
+
+1. **Deterministic (mandatory):** explicit file or string input → bounded transform → conditional branch/merge → text result and optionally an explicitly chosen output file. Same result in CLI and Studio. Test invalid connections, missing input, failed node, output permission error and cancel with a controlled deferred provider.
+2. **Native AI (mandatory for joint product, optional at runtime):** local document/text source + prompt → local Inference text node → displayed result and optionally saved text. Pin exact model/provider/profile and compare with independent native baseline. Use bounded inputs/outputs; streaming UI is not required. No network, agents, managed store, voice, mandatory MCP or external cloud.
+
+Choose exact schemas, serialization and resource limits at FE0, with explicit graph inputs/outputs, semantic versioning, no implicit coercion and separate layout metadata. Saving a workflow definition is not durable run persistence. Preserve imported data as data, never executable embedded code.
+
+## Qualification and security
+
+Use the qualified hosted x86_64 SDK/image pair initially and follow the [shared AROS SDK workflow](https://github.com/JJDSNT/aros-sdk/blob/main/WORKFLOW.md). Record exact commits, toolchain/backend/model, commands, tests, resource/latency evidence and known limits. Apply endianness design audit at FE0; explicit wire/file encodings and native ABI boundaries, deterministic byte-vector fixtures on host, record big-endian target status and blockers without claiming runtime qualification. Keep retrospective code audit open when implementation begins. Avoid unbounded allocations/queues, GUI-task blocking, silent external effects and unsafe provider unload. Reuse proven native contracts and do not introduce mandatory networking or persistence.
+
+## Deferred from Express (not removed)
+
+Full F4 control flow (loops/events/subgraphs), broader F5 provider adapters, F6 remote ComfyUI/RunPod, F7 durable run recovery, F8 flowd/authenticated services, F9 advanced editor/remote catalog and F10 portability/interoperability expansion. NodeGraph advanced interaction, full viewport functionality, Cairo, minimap/grouping/themes/undo, broad MCC/SDK distribution and multi-architecture qualification remain in NG0–NG10. No need to complete these ahead of FE5.
+
+Next: FE0 research/contract proposal and owner review. Preserve current Sapience priorities and separate implementation approval.
